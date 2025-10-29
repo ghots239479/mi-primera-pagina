@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phoneology| Produtos</title>
+
+  <!-- Tipografía -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------ RESET / GLOBAL ------------------ */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #ffffff; /* solicitaste fondo blanco */
+      color: #0d0d0f;
+      padding-top: 96px; /* espacio para navbar fijo */
+     
+    }
+
+    /* ------------------ NAVBAR (fijo y centrado) ------------------ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(13,13,15,0.06);
+      z-index: 1200;
+      padding: 12px 24px;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* LOGO a la izquierda, grande y visible */
+    .logo {
+      position: absolute;
+      left: 8px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0d0d0f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo .brand-mark {
+      font-size: 1.2rem;
+    }
+
+    /* Menu centrado */
+    .menu {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #0d0d0f;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .22s ease;
+    }
+
+    .menu a:hover { color: #0b63ff; }
+
+    /* Submenu horizontal al pasar sobre 'Produtos' */
+    .menu-item { position: relative; }
+    .submenu {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(10,10,10,0.08);
+      gap: 14px;
+      white-space: nowrap;
+      z-index: 1300;
+    }
+    .submenu a {
+      display: inline-block;
+      padding: 6px 10px;
+      color: #0d0d0f;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .submenu a:hover { background: #0b63ff; color: #fff; }
+
+    .menu-item:hover .submenu { display: flex; }
+
+    /* ------------------ CONTENIDO PRINCIPAL ------------------ */
+    main {
+      max-width: 1200px;
+      /* margin:auto; */
+      margin-left:250PX;
+      padding: 28px 20px 120px;
+    }
+
+    h2.section-title {
+      text-align: left;
+      font-size: 1.35rem;
+      color: #0b63ff;
+      margin: 12px 0 18px;
+      font-weight: 700;
+    }
+
+    /* GRID POR MARCA (títulos y cards) */
+    .brand-section {
+      margin-bottom: 56px;
+      width: 123%;
+    }
+
+    .brand-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 18px;
+    }
+    .brand-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0d0d0f;
+    }
+    .brand-sub {
+      color: #60666b;
+      font-size: 0.95rem;
+    }
+
+    /* Grid responsive de tarjetas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 36px; /* aumentado para mayor separación entre productos */
+      /* con 36px no deberías tener recuadros montándose unos sobre otros */
+    }
+
+    /* ------------------ TARJETA DE PRODUCTO ------------------ */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(13,13,15,0.06);
+      padding: 18px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(11,13,16,0.04);
+      min-height: 150px;
+      transition: transform .28s ease, box-shadow .28s ease, opacity .6s ease, transform .6s ease;
+      /* para la animación fade-up inicial */
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(11,13,16,0.08);
+    }
+
+    /* imagen con fondo blanco */
+    .product-img {
+      width: 140px;
+      height: 140px;
+      background: #fff; /* fondo blanco */
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+      flex-shrink: 0;
+      border: 1px solid rgba(13,13,15,0.04);
+    }
+    .product-img img {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    /* info (derecha de la imagen) */
+    .card-body {
+      display: flex;
+      flex-direction: row;
+      align-items: start;
+      justify-content: space-between;
+      width: 100%;
+      gap: 16px;
+    }
+
+    .left-info {
+      flex: 1 1 auto;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #0d0d0f;
+    }
+
+    .product-sub {
+      font-size: 0.95rem;
+      color: #4f5559;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    /* recuadro borroso de mini especificación al lado derecho */
+    .spec-box {
+      min-width: 210px;
+      max-width: 260px;
+      background: rgba(255,255,255,0.45); /* blanco translúcido */
+      backdrop-filter: blur(10px);           /* glass blur */
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 12px;
+      color: #000; /* texto negro y visible */
+      border: 1px solid rgba(255,255,255,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(11,13,16,0.02);
+      z-index: 2; /* aseguramos que quede por encima dentro de la card */
+    }
+
+    .spec-title { font-weight:700; font-size:0.98rem; color:#0b63ff; }
+    .spec-line { color:#000; font-weight:600; font-size:0.93rem; }
+    .spec-sub { color:#111; font-size:0.88rem; }
+
+    /* fila de storage / RAM / CPU (abajo del spec-box) */
+    .spec-stats {
+      display:flex;
+      gap:10px;
+      margin-top:4px;
+      flex-wrap:wrap;
+    }
+    .stat {
+      background: rgba(11,13,16,0.03);
+      border-radius:8px;
+      padding:6px 8px;
+      font-weight:600;
+      font-size:0.86rem;
+      color:#111;
+    }
+
+    /* Precio y botón */
+    .price-buy {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:8px;
+    }
+    .price {
+      font-weight:800;
+      color:#0b63ff;
+      font-size:1.02rem;
+    }
+
+    .btn-buy {
+      background: #ffffff;
+      color: #0d0d0f;
+      border: 1px solid rgba(13,13,15,0.08);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight:700;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease, transform .12s ease;
+    }
+    .btn-buy:hover {
+      background: #0d0d0f; /* se oscurece a negro */
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive: en pantallas pequeñas, apilar verticalmente */
+    @media (max-width: 6000px) {
+      .card { flex-direction: column; align-items: flex-start; min-height: unset; padding: 14px; }
+      .product-img { width: 100%; height: 190px; border-radius: 10px; }
+      .card-body { flex-direction: column; gap: 19px; }
+      .spec-box { width: 100%; max-width: unset; min-width: unset; }
+      .menu { gap: 18px; }
+      .logo { left: 12px; font-size: 1.25rem; }
+      body { padding-top: 110px; }
+      .cards-grid { gap: 24px; } /* un poco menor en móvil */
+    }
+
+    /* Mejoras accesibilidad / contraste en botones focus */
+    .btn-buy:focus { outline: 3px solid rgba(11,99,255,0.12); outline-offset: 3px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <!-- Logo a la izquierda -->
+      <a class="logo" href="index.html">
+        <span class="brand-mark"></span>
+        <span>Phoneology</span>
+      </a>
+
+      <!-- Menu centrado -->
+      <nav class="menu" aria-label="Main menu">
+        <a href="index.html">Home</a>
+
+        <div class="menu-item">
+          <a href="produtos.html" class="active">Produtos ▾</a>
+          <div class="submenu" role="menu">
+            <a href="#samsung">Samsung</a>
+            <a href="#apple">Apple</a>
+            <a href="#xiaomi">Xiaomi</a>
+          </div>
+        </div>
+
+        <a href="contatos.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main>
+
+    <!-- ================= SAMSUNG ================= -->
+    <section id="samsung" class="brand-section" aria-labelledby="samsung-title">
+      <div class="brand-header">
+        <div>
+          <div class="brand-name" id="samsung-title">Samsung</div>
+          <div class="brand-sub">Celulares, tablets, smartwatches e acessórios oficiais Samsung.</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Galaxy S24 -->
+        <article class="card" aria-labelledby="s24-title">
+          <div class="product-img">
+            <img src="s24 a1.jpg" alt="Samsung Galaxy S24">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="s24-title" class="product-title">Samsung Galaxy S24</div>
+              <div class="product-sub">Tela Dynamic AMOLED 6.2", design compacto, câmeras profissionais e alta eficiência energética.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 4.600</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box" aria-label="Especificaciones rápidas">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Cámara triple 50MP | OIS | Night Vision</div>
+              <div class="spec-sub">Experiencia de fotografía profesional y vídeo 8K</div>
+
+              <div class="spec-stats" aria-hidden="false">
+                <div class="stat">128 GB</div>
+                <div class="stat">8 GB RAM</div>
+                <div class="stat">Snapdragon 8 Gen 3</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Galaxy S24 Ultra -->
+        <article class="card" aria-labelledby="s24u-title">
+          <div class="product-img">
+            <img src="s24 ultra a1.jpg" alt="Samsung Galaxy S24 Ultra">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="s24u-title" class="product-title">Samsung Galaxy S24 Ultra</div>
+              <div class="product-sub">Pantalla AMOLED 6.8", cámara principal 200MP, batería y rendimiento para usuarios pro.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 9.200</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">200MP Pro Sensor | Zoom óptico 10x</div>
+              <div class="spec-sub">Imagen y vídeo de nivel profesional</div>
+
+              <div class="spec-stats">
+                <div class="stat">512 GB</div>
+                <div class="stat">12 GB RAM</div>
+                <div class="stat">Snapdragon 8 Gen 3</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Galaxy S23 -->
+        <article class="card" aria-labelledby="s23-title">
+          <div class="product-img">
+            <img src="s23 a1.jpg" alt="Samsung Galaxy S23">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="s23-title" class="product-title">Samsung Galaxy S23</div>
+              <div class="product-sub">Equilibrio entre tamaño y potencia; ideal para uso diario y fotografía rápida.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 4.500</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Cámara 50MP | Estabilización avanzada</div>
+              <div class="spec-sub">Buen rendimiento en todo uso diario</div>
+
+              <div class="spec-stats">
+                <div class="stat">256 GB</div>
+                <div class="stat">8 GB RAM</div>
+                <div class="stat">Snapdragon 8 Gen 2</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Galaxy Z Fold -->
+        <article class="card" aria-labelledby="fold-title">
+          <div class="product-img">
+            <img src="Samsung Galaxy Z Fold a1.jpg" alt="Samsung Galaxy Z Fold">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="fold-title" class="product-title">Samsung Galaxy Z Fold</div>
+              <div class="product-sub">Formato plegable con pantalla grande para productividad y multitarea.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 13.299</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Pantalla interior 7.6" | Modo multitarea</div>
+              <div class="spec-sub">Ideal para productividad y contenido</div>
+
+              <div class="spec-stats">
+                <div class="stat">1 TB</div>
+                <div class="stat">12 GB RAM</div>
+                <div class="stat">Snapdragon Fold Gen</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= APPLE ================= -->
+    <section id="apple" class="brand-section" aria-labelledby="apple-title">
+      <div class="brand-header">
+        <div>
+          <div class="brand-name" id="apple-title">Apple</div>
+          <div class="brand-sub">iPhone, iPad, MacBook y accesorios Apple — diseño y potencia.</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- iPhone 15 -->
+        <article class="card" aria-labelledby="ip15-title">
+          <div class="product-img">
+            <img src="iphone 15.jpg" alt="iPhone 15">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="ip15-title" class="product-title">iPhone 15</div>
+              <div class="product-sub">Diseño refinado, rendimiento A16 Bionic y cámaras mejoradas.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 8.000</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Sistema de cámara dual | Fotografía computacional</div>
+              <div class="spec-sub">Fluidez iOS y ecosistema Apple</div>
+
+              <div class="spec-stats">
+                <div class="stat">256 GB</div>
+                <div class="stat">6 GB RAM</div>
+                <div class="stat">A16 Bionic</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- iPhone 16 -->
+        <article class="card" aria-labelledby="ip16-title">
+          <div class="product-img">
+            <img src="iphone 16.jpg" alt="iPhone 16">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="ip16-title" class="product-title">iPhone 16</div>
+              <div class="product-sub">Nueva generación con mejoras en IA y rendimiento extremo.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 9.200</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Cámara mejorada | AI Photography</div>
+              <div class="spec-sub">Procesos rápidos para apps profesionales</div>
+
+              <div class="spec-stats">
+                <div class="stat">512 GB</div>
+                <div class="stat">8 GB RAM</div>
+                <div class="stat">A18 Bionic</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- iPhone 13 -->
+        <article class="card" aria-labelledby="ip13-title">
+          <div class="product-img">
+            <img src="iphone 13.jpg" alt="iPhone 13">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="ip13-title" class="product-title">iPhone 13</div>
+              <div class="product-sub">Equilibrio entre rendimiento y precio, muy buen soporte de software.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 4.000</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Buena cámara dual | Duración de batería estable</div>
+              <div class="spec-sub">iOS optimizado y actualizaciones</div>
+
+              <div class="spec-stats">
+                <div class="stat">128 GB</div>
+                <div class="stat">4 GB RAM</div>
+                <div class="stat">A15 Bionic</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- MacBook Air -->
+        <article class="card" aria-labelledby="mba-title">
+          <div class="product-img">
+            <img src="MacBook Air (M3) a1.jpg" alt="MacBook Air">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="mba-title" class="product-title">MacBook Air (M3)</div>
+              <div class="product-sub">Ligero y potente — ideal para productividad y movilidad.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 9.000</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">M3 | Ventilación pasiva | Excelente autonomía</div>
+              <div class="spec-sub">Rendimiento sólido para trabajo y contenido</div>
+
+              <div class="spec-stats">
+                <div class="stat">512 GB</div>
+                <div class="stat">8 GB RAM</div>
+                <div class="stat">Apple M3</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= XIAOMI ================= -->
+    <section id="xiaomi" class="brand-section" aria-labelledby="xiaomi-title">
+      <div class="brand-header">
+        <div>
+          <div class="brand-name" id="xiaomi-title">Xiaomi</div>
+          <div class="brand-sub">Gran variedad en gama media y alta con excelente relación calidad/preço.</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Xiaomi 13 -->
+        <article class="card" aria-labelledby="xm13-title">
+          <div class="product-img">
+            <img src="xiaomi 13 a1.jpg" alt="Xiaomi 13">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="xm13-title" class="product-title">Xiaomi 13</div>
+              <div class="product-sub">Cámara Leica, pantalla AMOLED y potencia para multitarea exigente.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 3.800</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Leica Optics | Foto nocturna avanzada</div>
+              <div class="spec-sub">Gran rendimiento fotográfico en su rango</div>
+
+              <div class="spec-stats">
+                <div class="stat">256 GB</div>
+                <div class="stat">12 GB RAM</div>
+                <div class="stat">Snapdragon 8 Gen 2</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Poco X6 Pro -->
+        <article class="card" aria-labelledby="px6-title">
+          <div class="product-img">
+            <img src="poco x6 pro a1.jpg" alt="Poco X6 Pro">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="px6-title" class="product-title">Poco X6 Pro</div>
+              <div class="product-sub">Diseñado para juegos: pantalla 120Hz y gran batería.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 2.300</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Pantalla 120Hz | Carga ultrarrápida</div>
+              <div class="spec-sub">Gran rendimiento para gaming en precio accesible</div>
+
+              <div class="spec-stats">
+                <div class="stat">256 GB</div>
+                <div class="stat">12 GB RAM</div>
+                <div class="stat">Dimensity 8300</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Redmi Note 13 Pro -->
+        <article class="card" aria-labelledby="rn13-title">
+          <div class="product-img">
+            <img src="Redmi Note 13 Pro a1.jpg" alt="Redmi Note 13 Pro">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="rn13-title" class="product-title">Redmi Note 13 Pro</div>
+              <div class="product-sub">Balance ideal entre batería, cámara y rendimiento para uso diario.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 1.800</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Cámara 200MP | Carga 67W</div>
+              <div class="spec-sub">Perfecto para contenido y duración de batería</div>
+
+              <div class="spec-stats">
+                <div class="stat">128 GB</div>
+                <div class="stat">8 GB RAM</div>
+                <div class="stat">Snapdragon 7+ Gen 2</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Xiaomi 14 Ultra -->
+        <article class="card" aria-labelledby="xm14-title">
+          <div class="product-img">
+            <img src="https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-14-ultra-1.jpg" alt="Xiaomi 14 Ultra">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div id="xm14-title" class="product-title">Xiaomi 14 Ultra</div>
+              <div class="product-sub">Tope de gama con sensor de gran tamaño y pantalla premium.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 6.899</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Sensor grande | Zoom avanzado | Vídeo 8K</div>
+              <div class="spec-sub">Fotografía y vídeo profesional</div>
+
+              <div class="spec-stats">
+                <div class="stat">512 GB</div>
+                <div class="stat">12 GB RAM</div>
+                <div class="stat">Snapdragon 8 Gen 3</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= ACCESORIOS / TABLETS / SMARTWATCHES (Extras) ================= -->
+    <section id="tablets" class="brand-section">
+      <div class="brand-header">
+        <div>
+          <div class="brand-name">Tablets & Acessórios</div>
+          <div class="brand-sub">Tablets premium e auriculares oficiales por marca.</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Galaxy Tab S9 -->
+        <article class="card">
+          <div class="product-img">
+            <img src="Galaxy Tab S9 a1.png" alt="Galaxy Tab S9">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div class="product-title">Galaxy Tab S9</div>
+              <div class="product-sub">Pantalla AMOLED 11", S-Pen y rendimiento para creación.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 6.500</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">S-Pen | Pantalla 120Hz</div>
+              <div class="spec-sub">Ideal para diseño y productividad</div>
+
+              <div class="spec-stats">
+                <div class="stat">512 GB</div>
+                <div class="stat">12 GB RAM</div>
+                <div class="stat">Snapdragon 8 Gen 2</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- iPad Pro M4 -->
+        <article class="card">
+          <div class="product-img">
+            <img src="iPad Pro (M4) a1.jpg" alt="iPad Pro M4">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div class="product-title">iPad Pro (M4)</div>
+              <div class="product-sub">Rendimiento de escritorio en tablet con soporte Apple Pencil Pro.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 11.000</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">Liquid Retina XDR | M4</div>
+              <div class="spec-sub">Ideal para edición y creación profesional</div>
+
+              <div class="spec-stats">
+                <div class="stat">1 TB</div>
+                <div class="stat">16 GB RAM</div>
+                <div class="stat">Apple M4</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Galaxy Buds -->
+        <article class="card">
+          <div class="product-img">
+            <img src="Galaxy Buds2 Pro a1.jpg" alt="Galaxy Buds">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div class="product-title">Galaxy Buds2 Pro</div>
+              <div class="product-sub">Sonido 360º y cancelación activa de ruido.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 1.200</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">ANC | Audio espacial</div>
+              <div class="spec-sub">Batería y calidad de sonido premium</div>
+
+              <div class="spec-stats">
+                <div class="stat">Hasta 18h</div>
+                <div class="stat">Bluetooth 5.3</div>
+                <div class="stat">ANC</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- AirPods Pro -->
+        <article class="card">
+          <div class="product-img">
+            <img src="AirPods Pro (2ª Gen) a1.jpg" alt="AirPods Pro">
+          </div>
+
+          <div class="card-body">
+            <div class="left-info">
+              <div class="product-title">AirPods Pro (2ª Gen)</div>
+              <div class="product-sub">Cancelación de ruido mejorada y audio espacial con seguimiento dinámico.</div>
+
+              <div class="price-buy">
+                <div class="price">R$ 1.800</div>
+                <button class="btn-buy">Comprar</button>
+              </div>
+            </div>
+
+            <aside class="spec-box">
+              <div class="spec-title">Especificaciones</div>
+              <div class="spec-line">ANC | Audio Espacial</div>
+              <div class="spec-sub">Integración profunda con iOS</div>
+
+              <div class="spec-stats">
+                <div class="stat">Hasta 24h</div>
+                <div class="stat">Bluetooth 5.3</div>
+                <div class="stat">H2 Chip</div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+      <section style="padding: 60px 20px; background: #fff; color: #000; text-align: center;">
+  <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 20px;">Tecnologia e Inovação</h2>
+  <p style="max-width: 900px; margin: 0 auto; font-size: 18px; line-height: 1.8;">
+    A Phoneology trabalha com os dispositivos mais avançados do mercado. Cada produto é escolhido com base em
+    desempenho, eficiência energética e design premium. Dos processadores Snapdragon mais rápidos às telas AMOLED
+    de alta taxa de atualização, nosso catálogo oferece apenas o melhor da tecnologia atual.
+  </p>
+</section>
+
+<section style="padding: 60px 20px; background: rgba(255,255,255,0.6); backdrop-filter: blur(12px); border-radius: 20px; margin: 40px auto; max-width: 1100px;">
+  <h2 style="font-size: 26px; font-weight: 600; margin-bottom: 20px;">Por que escolher a Phoneology?</h2>
+  <ul style="text-align: left; max-width: 800px; margin: 0 auto; font-size: 17px; line-height: 1.9;">
+    <li>📱 Curadoria dos modelos mais potentes e recentes do mercado.</li>
+    <li>🔋 Análise detalhada de bateria e desempenho real em jogos.</li>
+    <li>🧠 Processadores com IA integrada para otimização automática.</li>
+    <li>🌈 Telas de alta fidelidade de cor e brilho adaptativo.</li>
+    <li>📸 Câmeras profissionais com estabilização óptica e HDR dinâmico.</li>
+  </ul>
+</section>
+
+<section style="padding: 60px 20px; background: #f9f9f9; text-align: center;">
+  <h2 style="font-size: 26px; font-weight: 600; margin-bottom: 20px;">Tendências Futuras</h2>
+  <p style="max-width: 900px; margin: 0 auto; font-size: 18px; line-height: 1.8;">
+    O futuro dos smartphones será moldado pela integração da inteligência artificial, telas dobráveis de nova geração
+    e recarga ultra-rápida de 200W. A Phoneology acompanha cada inovação, trazendo novidades constantemente
+    para nossos clientes estarem sempre à frente.
+  </p>
+</section>
+
+    </section>
+    
+
+  </main>
+
+  <script>
+    // IntersectionObserver para efecto "fade-up" al entrar en viewport
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Si no quieres que vuelva a animar al salir/entrar, podemos unobserve:
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach(c => io.observe(c));
+    });
+  </script>
+  <!-- SEÇÃO INTRODUTÓRIA -->
+<section style="padding: 60px 20px; background: #fff; text-align: center;">
+  <h2 style="font-size: 32px; font-weight: 700; color: #000; margin-bottom: 20px;">Encontre o dispositivo perfeito para você</h2>
+  <p style="max-width: 900px; margin: 0 auto; font-size: 18px; color: #444; line-height: 1.8;">
+    Na <strong>Phoneology</strong>, sabemos que cada pessoa tem um estilo de vida diferente — e por isso, cada smartphone ou tablet
+    deve atender a uma necessidade única. Aqui você encontra desde os modelos mais potentes para gamers, até os mais
+    práticos e equilibrados para o uso diário.
+  </p>
+</section>
+
+<!-- SEÇÃO GUIA DE ESCOLHA -->
+<section style="background: #f8f9fa; padding: 80px 20px;">
+  <h2 style="text-align: center; font-size: 28px; font-weight: 700; color: #000; margin-bottom: 40px;">Como escolher o celular ideal?</h2>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1100px; margin: 0 auto;">
+
+    <div style="width: 320px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <h3 style="color: #000; font-size: 20px; margin-bottom: 10px;">🔋 Desempenho e bateria</h3>
+      <p style="color: #333;">Se você joga ou usa apps pesados, procure modelos com processadores Snapdragon série 8 ou Apple A17 Pro e bateria acima de 4500mAh.</p>
+    </div>
+
+    <div style="width: 320px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <h3 style="color: #000; font-size: 20px; margin-bottom: 10px;">📸 Câmera e criatividade</h3>
+      <p style="color: #333;">Para quem ama tirar fotos e gravar vídeos, busque sensores de 48MP ou mais e gravação 4K ou 8K com estabilização óptica.</p>
+    </div>
+
+    <div style="width: 320px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <h3 style="color: #000; font-size: 20px; margin-bottom: 10px;">🎮 Uso em jogos</h3>
+      <p style="color: #333;">Procure telas de 120Hz ou superiores, chips potentes (como Snapdragon 8 Gen 3) e bom sistema de resfriamento. Modelos da Poco e ASUS são ótimas opções.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO BENEFÍCIOS -->
+<section style="background: #fff; padding: 80px 20px; text-align: center;">
+  <h2 style="font-size: 30px; font-weight: 700; color: #000; margin-bottom: 20px;">Por que comprar na Phoneology?</h2>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1100px; margin: 0 auto;">
+    <div style="width: 300px;">
+      <h3 style="font-size: 22px; color: #000;">🚚 Entrega rápida</h3>
+      <p style="color: #444;">Receba seu produto em poucos dias com segurança e rastreamento completo.</p>
+    </div>
+    <div style="width: 300px;">
+      <h3 style="font-size: 22px; color: #000;">💳 Pagamento seguro</h3>
+      <p style="color: #444;">Aceitamos cartões, Pix e parcelamento sem juros para facilitar sua compra.</p>
+    </div>
+    <div style="width: 300px;">
+      <h3 style="font-size: 22px; color: #000;">🔧 Garantia e suporte</h3>
+      <p style="color: #444;">Todos os produtos têm garantia e suporte técnico especializado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO DE RECOMENDAÇÕES -->
+<section style="padding: 80px 20px; background: #f9f9f9;">
+  <h2 style="text-align: center; font-size: 28px; font-weight: 700; color: #000; margin-bottom: 40px;">Recomendações baseadas no seu estilo</h2>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1100px; margin: 0 auto;">
+    <div style="width: 320px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px;">
+      <h3 style="color: #000;">🔥 Para Gamers</h3>
+      <p style="color: #333;">Poco X6 Pro, ASUS ROG Phone, Galaxy S24 Ultra — potentes e com telas de alta taxa de atualização.</p>
+    </div>
+    <div style="width: 320px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px;">
+      <h3 style="color: #000;">💼 Para Profissionais</h3>
+      <p style="color: #333;">iPhone 15 Pro, Galaxy Z Fold5, iPad Pro M4 — produtividade e desempenho em nível máximo.</p>
+    </div>
+    <div style="width: 320px; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 16px; padding: 25px;">
+      <h3 style="color: #000;">📱 Para o dia a dia</h3>
+      <p style="color: #333;">Galaxy A55, Redmi Note 13, Motorola Edge 50 — equilíbrio entre custo, desempenho e design.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO FINAL: SUPORTE -->
+<section style="padding: 60px 20px; background: #fff; text-align: center;">
+  <h2 style="font-size: 28px; font-weight: 700; color: #000;">Precisa de ajuda para escolher?</h2>
+  <p style="max-width: 800px; margin: 0 auto; color: #333; font-size: 18px; line-height: 1.8;">
+    Nossa equipe está pronta para ajudar você a encontrar o dispositivo certo.  
+    Entre em <a href="contato.html" style="color: #0b63ff; text-decoration: none; font-weight: 600;">contato</a> conosco e receba recomendações personalizadas.
+  </p>
+</section>
+
+</body>
+</html>

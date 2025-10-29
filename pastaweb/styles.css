@@ -1,0 +1,141 @@
+/* Reset e fontes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f5f5;
+  color: #111;
+}
+header{
+  background-color: rgb(242, 240, 238);
+}
+
+/* ✅ NAVBAR DETALLADA */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px;
+  /* background-color: #fff; */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.menu a {
+  margin-left: 30px;
+  text-decoration: none;
+  font-size: 16px;
+  color: #111;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: #0074e4;
+}
+
+.menu .active {
+  font-weight: 700;
+}
+
+/* ✅ CONTAINER DE PRODUCTOS */
+main {
+  padding: 40px 20px;
+}
+
+.products-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* ✅ FILAS HORIZONTALES */
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ✅ TARJETAS DE PRODUCTO */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  padding: 20px;
+  width: 220px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border-radius: 12px;
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 16px;
+  color: #111;
+  margin-bottom: 14px;
+}
+
+/* ✅ BOTÓN "COMPRAR" */
+.buy-btn {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: 2px solid #000;
+  background: transparent;
+  color: #000;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.buy-btn:hover {
+  background-color: #000;
+  color: #fff;
+  transform: scale(1.05);
+}
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px; /* 🔥 este valor separa las tarjetas */
+  padding: 20px;
+}
+
+.product-card {
+  width: 250px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}

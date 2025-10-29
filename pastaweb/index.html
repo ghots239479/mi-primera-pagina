@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configuração básica do documento -->
+  <meta charset="UTF-8" /> <!-- Define a codificação de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Torna o site responsivo -->
+  <title>Phoneology</title> <!-- Título da aba do navegador -->
+
+  <!-- Fonte externa (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilo externo (caso tenha um arquivo styles.css) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Estilos internos (CSS da página principal) -->
+  <style>
+    /* ===== CONFIGURAÇÃO GERAL ===== */
+    body {
+      margin: 0; /* Remove margens padrão */
+      font-family: 'Montserrat', sans-serif; /* Define a fonte */
+      background-color: #f0f0f0; /* Cor de fundo da página */
+      color: #333; /* Cor principal do texto */
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      display: flex; /* Deixa os itens lado a lado */
+      justify-content: center; /* Centraliza horizontalmente os links */
+      align-items: center; /* Alinha verticalmente */
+      padding: 15px 40px; /* Espaçamento interno */
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil abaixo da barra */
+      position: sticky; /* Fixa a navbar no topo ao rolar */
+      top: 0; /* Define o topo */
+      z-index: 1000; /* Garante que fique acima de outros elementos */
+    }
+
+
+    .logo {
+      font-size: 24px; /* Tamanho da fonte do logo */
+      font-weight: 700; /* Negrito */
+      color: #333; /* Cor do texto */
+      text-decoration: none; /* Remove sublinhado */
+      position: absolute; /* Fixa o logo à esquerda */
+      left: 40px; /* Distância da borda esquerda */
+    }
+
+    .nav-links {
+      display: flex; /* Deixa os links lado a lado */
+      align-items: center; /* Alinha verticalmente */
+      gap: 40px; /* Espaço entre cada link */
+    }
+
+    .nav-links a {
+      text-decoration: none; /* Remove sublinhado */
+      color: #333; /* Cor do texto */
+      font-weight: 500; /* Peso da fonte */
+      transition: color 0.3s; /* Efeito suave ao passar o mouse */
+      position: relative; /* Necessário para posicionamento do submenu */
+    }
+
+    .nav-links a:hover {
+      color: #007BFF; /* Cor ao passar o mouse */
+    }
+
+    /* ===== DROPDOWN (Submenu) ===== */
+    .dropdown {
+      position: relative; /* Define o ponto de referência para o submenu */
+    }
+
+    .dropdown-content {
+      position: absolute; /* Submenu fica flutuando abaixo */
+      top: 60px; /* Distância da parte superior do link */
+      left: 50%; /* Centraliza horizontalmente */
+      transform: translateX(-50%) translateY(-10px); /* Ajuste de posição */
+      background-color: #fff; /* Fundo branco */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* Sombra */
+      border-radius: 12px; /* Bordas arredondadas */
+      z-index: 999; /* Fica acima de outros elementos */
+      display: flex; /* Colunas lado a lado */
+      gap: 40px; /* Espaçamento entre colunas */
+      padding: 25px 40px; /* Espaço interno */
+      opacity: 0; /* Invisível por padrão */
+      visibility: hidden; /* Esconde o submenu */
+      transition: all 0.4s ease; /* Transição suave */
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1; /* Mostra ao passar o mouse */
+      visibility: visible; /* Torna visível */
+      transform: translateX(-50%) translateY(0); /* Move para posição normal */
+    }
+
+    .dropdown-column {
+      display: flex;
+      flex-direction: column; /* Links empilhados verticalmente */
+    }
+
+    .dropdown-column strong {
+      margin-bottom: 10px; /* Espaço abaixo do título */
+      color: #007BFF; /* Cor azul do título da coluna */
+      font-size: 15px; /* Tamanho da fonte */
+    }
+
+    .dropdown-column a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      margin-bottom: 6px;
+      transition: color 0.3s;
+    }
+
+    .dropdown-column a:hover {
+      color: #007BFF;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 80vh; /* Ocupa 80% da altura da tela */
+      background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9'); /* Imagem de fundo */
+      background-size: cover; /* Cobre toda a área */
+      background-position: center; /* Centraliza a imagem */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-text {
+      position: absolute;
+      color: white;
+      font-size: 48px;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6); /* Dá contraste com o fundo */
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* ===== CONTENT SECTION ===== */
+    .filler-section {
+      padding: 60px 40px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .filler-section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .filler-section p {
+      font-size: 16px;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+     .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(13,13,15,0.06);
+      z-index: 1200;
+      padding: 12px 24px;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* LOGO a la izquierda, grande y visible */
+    .logo {
+      position: absolute;
+      left: 8px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0d0d0f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo .brand-mark {
+      font-size: 1.2rem;
+    }
+
+    /* Menu centrado */
+    .menu {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #0d0d0f;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .22s ease;
+    }
+
+    .menu a:hover { color: #030303; }
+
+    /* Submenu horizontal al pasar sobre 'Produtos' */
+    .menu-item { position: relative; }
+    .submenu {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(10,10,10,0.08);
+      gap: 14px;
+      white-space: nowrap;
+      z-index: 1300;
+    }
+    .submenu a {
+      display: inline-block;
+      padding: 6px 10px;
+      color: #0d0d0f;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .submenu a:hover { background: #0b63ff; color: #fff; }
+
+    .menu-item:hover .submenu { display: flex; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO E NAVEGAÇÃO ===== -->
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo">Phoneology</a> <!-- Logotipo principal -->
+
+      <div class="nav-links">
+        <a href="index.html">Início</a> <!-- Link para a página inicial -->
+
+        <!-- ===== MENU DROPDOWN DE PRODUTOS ===== -->
+        <div class="dropdown">
+          <a href="produtos.html">Produtos</a> <!-- Link principal do menu -->
+          
+          <!-- Conteúdo que aparece ao passar o mouse -->
+          <div class="dropdown-content">
+            <!-- Coluna 1 -->
+            <div class="dropdown-column">
+              <strong>Celulares</strong>
+              <a href="#">Samsung Galaxy S24</a>
+              <a href="#">iPhone 15</a>
+              <a href="#">Xiaomi 13</a>
+            </div>
+
+            <!-- Coluna 2 -->
+            <div class="dropdown-column">
+              <strong>Tablets</strong>
+              <a href="#">Galaxy Tab S9</a>
+              <a href="#">iPad Pro</a>
+            </div>
+
+            <!-- Coluna 3 -->
+            <div class="dropdown-column">
+              <strong>Laptops</strong>
+              <a href="#">MacBook Air</a>
+              <a href="#">Galaxy Book</a>
+            </div>
+
+            <!-- Coluna 4 -->
+            <div class="dropdown-column">
+              <strong>Smartwatches</strong>
+              <a href="#">Galaxy Watch</a>
+              <a href="#">Apple Watch</a>
+            </div>
+
+            <!-- Coluna 5 -->
+            <div class="dropdown-column">
+              <strong>Auriculares</strong>
+              <a href="#">Galaxy Buds</a>
+              <a href="#">AirPods</a>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Link de contato -->
+        <a href="contatos.html">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== SEÇÃO PRINCIPAL (HERO) ===== -->
+  <section class="hero-section">
+    <div class="hero-text">✨ Muita tecnologia dentro de um só lugar ✨</div>
+
+  </section>
+
+  <!-- ===== SEÇÃO DE CONTEÚDO ===== -->
+  <section class="filler-section">
+    <h2>Explore nossos produtos</h2>
+    <p>Esta seção é apenas um exemplo de conteúdo para preencher a página. Aqui você pode adicionar informações sobre seus produtos, ofertas especiais ou qualquer outra coisa que deseje destacar.</p>
+    <!-- SECCIÓN HERO -->
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; background: #ffffff; padding: 80px 40px; text-align: center;">
+  <div style="max-width: 800px;">
+    <h1 style="font-size: 42px; font-weight: 800; color: #000; margin-bottom: 20px;">Bem-vindo à Phoneology</h1>
+    <p style="font-size: 20px; color: #333; line-height: 1.8;">
+      Onde inovação e desempenho se encontram. Somos apaixonados por tecnologia e por conectar você aos melhores
+      dispositivos do mundo. Smartphones, tablets e acessórios com qualidade, potência e design de última geração.
+    </p>
+    <a href="produtos.html" style="display: inline-block; margin-top: 30px; background: #000; color: #fff; padding: 14px 34px; border-radius: 8px; text-decoration: none; font-weight: 600;">Ver Produtos</a>
+  </div>
+</section>
+
+<!-- SEÇÃO DE DESTAQUES -->
+<section style="background: #f9f9f9; padding: 80px 20px; text-align: center;">
+  <h2 style="font-size: 30px; font-weight: 700; margin-bottom: 40px; color: #000;">Tecnologia que Inspira</h2>
+  <p style="max-width: 900px; margin: 0 auto; font-size: 18px; color: #444; line-height: 1.9;">
+    A Phoneology acredita que a tecnologia deve ser simples, poderosa e inspiradora. Trabalhamos com as marcas mais renomadas
+    do mercado — Samsung, Xiaomi, Apple e muitas outras — para garantir que cada produto ofereça o máximo desempenho,
+    eficiência e conforto para o dia a dia. Nosso objetivo é transformar a forma como você se conecta com o mundo.
+  </p>
+</section>
+
+<!-- SEÇÃO SOBRE A EMPRESA -->
+<section style="padding: 80px 20px; background: rgba(255,255,255,0.6); backdrop-filter: blur(15px); text-align: center;">
+  <h2 style="font-size: 30px; font-weight: 700; color: #000; margin-bottom: 20px;">Quem Somos</h2>
+  <p style="max-width: 900px; margin: 0 auto; font-size: 18px; color: #333; line-height: 1.9;">
+    Fundada com a missão de unir tecnologia e confiança, a Phoneology é uma empresa especializada em produtos eletrônicos
+    de alto desempenho. Nosso compromisso é entregar qualidade, segurança e uma experiência de compra impecável.
+    Cada dispositivo é testado e avaliado por especialistas para garantir que você receba apenas o melhor.
+  </p>
+</section>
+
+<!-- SEÇÃO DE CATEGORIAS -->
+<section style="padding: 80px 20px; background: #fff; text-align: center;">
+  <h2 style="font-size: 30px; font-weight: 700; color: #000; margin-bottom: 40px;">Nossas Categorias</h2>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
+    <div style="width: 260px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); border-radius: 16px; padding: 30px;">
+      <h3 style="font-size: 22px; font-weight: 600; color: #000;">Smartphones</h3>
+      <p style="color: #333; font-size: 16px;">Dispositivos potentes, com processadores de última geração e câmeras profissionais.</p>
+    </div>
+    <div style="width: 260px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); border-radius: 16px; padding: 30px;">
+      <h3 style="font-size: 22px; font-weight: 600; color: #000;">Tablets</h3>
+      <p style="color: #333; font-size: 16px;">Tela ampla, desempenho fluido e produtividade portátil para o seu dia a dia.</p>
+    </div>
+    <div style="width: 260px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); border-radius: 16px; padding: 30px;">
+      <h3 style="font-size: 22px; font-weight: 600; color: #000;">Acessórios</h3>
+      <p style="color: #333; font-size: 16px;">Carregadores, fones de ouvido e gadgets que elevam sua experiência tecnológica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO VISÃO DE FUTURO -->
+<section style="padding: 80px 20px; background 
+
+</body>
+</html>
